@@ -1,0 +1,333 @@
+@import "tailwindcss";
+@import "@xyflow/react/dist/style.css";
+
+/* ==========================================================================
+   Lifecycle Board — Dual-Theme Awwwards Design Tokens
+   1) Dark Telemetry (Default): DeepBook & ZIRKA Interceptor aesthetic
+   2) Swiss Blueprint (Light): Grids by Obys & Koval SEO Console aesthetic
+   ========================================================================== */
+
+:root,
+[data-theme="dark-telemetry"] {
+  color-scheme: dark;
+
+  --bg-canvas: #07090D;
+  --bg-surface: #0F131A;
+  --bg-surface-elevated: #141A24;
+  --bg-code: #0B0E14;
+
+  --node-fill: #121721;
+  --node-border: #252E3D;
+  --node-border-active: #3B82F6;
+
+  --border-subtle: #1D2432;
+  --border-strong: #2B3648;
+
+  --ink-primary: #F3F6FA;
+  --ink-muted: #7C8A9E;
+
+  --edge-color: #2B3648;
+  --flow-accent: #2E7BFF;
+  --flow-accent-tint: rgba(46, 123, 255, 0.14);
+
+  --ops-warn: #F05A1F;
+  --ops-warn-tint: rgba(240, 90, 31, 0.14);
+
+  --diff-new-bg: rgba(240, 90, 31, 0.16);
+  --diff-new-ink: #F05A1F;
+  --diff-new-border: #F05A1F;
+
+  --diff-upgraded-bg: rgba(59, 130, 246, 0.16);
+  --diff-upgraded-ink: #60A5FA;
+  --diff-upgraded-border: #3B82F6;
+
+  --diff-base-bg: rgba(124, 138, 158, 0.12);
+  --diff-base-ink: #7C8A9E;
+  --diff-base-border: #252E3D;
+
+  --zone-build-border: #F05A1F;
+  --zone-build-bg: rgba(240, 90, 31, 0.04);
+  --zone-runtime-border: #3B82F6;
+  --zone-runtime-bg: rgba(59, 130, 246, 0.04);
+  --zone-edge-border: #2E7BFF;
+  --zone-edge-bg: rgba(46, 123, 255, 0.04);
+  --zone-ops-border: #7C8A9E;
+  --zone-ops-bg: rgba(124, 138, 158, 0.05);
+
+  --radius: 3px;
+  --radius-sm: 2px;
+
+  --grid-size: 18px;
+  --grid-dot-color: rgba(124, 138, 158, 0.24);
+  --grid-line-color: transparent;
+
+  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+[data-theme="swiss-blueprint"] {
+  color-scheme: light;
+
+  --bg-canvas: #FFFFFF;
+  --bg-surface: #F8F9FA;
+  --bg-surface-elevated: #FFFFFF;
+  --bg-code: #F3F4F6;
+
+  --node-fill: #FFFFFF;
+  --node-border: #18181B;
+  --node-border-active: #0052FF;
+
+  --border-subtle: #E2E6EC;
+  --border-strong: #18181B;
+
+  --ink-primary: #0D0D0F;
+  --ink-muted: #5C616B;
+
+  --edge-color: #AEB5C0;
+  --flow-accent: #0052FF;
+  --flow-accent-tint: rgba(0, 82, 255, 0.08);
+
+  --ops-warn: #D9480F;
+  --ops-warn-tint: rgba(217, 72, 15, 0.1);
+
+  --diff-new-bg: #0D0D0F;
+  --diff-new-ink: #FFFFFF;
+  --diff-new-border: #0D0D0F;
+
+  --diff-upgraded-bg: rgba(0, 82, 255, 0.08);
+  --diff-upgraded-ink: #0052FF;
+  --diff-upgraded-border: #0052FF;
+
+  --diff-base-bg: #F1F3F5;
+  --diff-base-ink: #5C616B;
+  --diff-base-border: #D1D5DB;
+
+  --zone-build-border: #0D0D0F;
+  --zone-build-bg: rgba(13, 13, 15, 0.025);
+  --zone-runtime-border: #0052FF;
+  --zone-runtime-bg: rgba(0, 82, 255, 0.025);
+  --zone-edge-border: #18181B;
+  --zone-edge-bg: rgba(24, 24, 27, 0.025);
+  --zone-ops-border: #5C616B;
+  --zone-ops-bg: rgba(92, 97, 107, 0.03);
+
+  --radius: 0px;
+  --radius-sm: 0px;
+
+  --grid-size: 16px;
+  --grid-dot-color: transparent;
+  --grid-line-color: #E8ECF1;
+
+  --font-sans: 'Inter', 'Helvetica Neue', Arial, system-ui, sans-serif;
+  --font-display: 'Inter', 'Helvetica Neue', Arial, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  code,
+  pre,
+  kbd {
+    font-family: var(--font-mono);
+  }
+}
+
+/* ==========================================================================
+   Canvas Grid Backgrounds
+   ========================================================================== */
+
+.canvas-grid-bg {
+  background-color: var(--bg-canvas);
+  background-image: radial-gradient(circle, var(--grid-dot-color) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+  background-position: 0 0;
+}
+
+[data-theme="swiss-blueprint"] .canvas-grid-bg,
+.canvas-grid-bg[data-theme="swiss-blueprint"] {
+  background-color: var(--bg-canvas);
+  background-image:
+    linear-gradient(to right, var(--grid-line-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line-color) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+  background-position: -1px -1px;
+}
+
+/* ==========================================================================
+   Core Theme Surfaces, Badges, and Minimal Node Card
+   ========================================================================== */
+
+.theme-panel {
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+}
+
+.diff-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.375rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-width: 1px;
+  border-style: solid;
+  border-radius: var(--radius-sm);
+  background-color: var(--diff-new-bg);
+  color: var(--diff-new-ink);
+  border-color: var(--diff-new-border);
+}
+
+.diff-badge--new {
+  background-color: var(--diff-new-bg);
+  color: var(--diff-new-ink);
+  border-color: var(--diff-new-border);
+}
+
+.diff-badge--upgraded {
+  background-color: var(--diff-upgraded-bg);
+  color: var(--diff-upgraded-ink);
+  border-color: var(--diff-upgraded-border);
+}
+
+.diff-badge--base {
+  background-color: var(--diff-base-bg);
+  color: var(--diff-base-ink);
+  border-color: var(--diff-base-border);
+}
+
+.node-card-minimal {
+  background-color: var(--node-fill);
+  color: var(--ink-primary);
+  border: 1px solid var(--node-border);
+  border-radius: var(--radius);
+  transition: border-color 140ms ease, opacity 140ms ease, background-color 140ms ease;
+}
+
+.node-card-minimal:hover {
+  border-color: var(--node-border-active);
+}
+
+.node-card-minimal.is-selected,
+.node-card-minimal[data-selected="true"] {
+  border-color: var(--node-border-active);
+  outline: 1px solid var(--node-border-active);
+  outline-offset: 0;
+}
+
+.node-card-minimal.is-dimmed,
+.node-card-minimal[data-dimmed="true"] {
+  opacity: 0.28;
+}
+
+/* ==========================================================================
+   Animated Flow Edge Dash
+   ========================================================================== */
+
+@keyframes flowDash {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.edge-flow-dash {
+  stroke-dasharray: 6 6;
+  animation: flowDash 0.85s linear infinite;
+}
+
+/* ==========================================================================
+   React Flow Scoped Theme Overrides (crisp flat technical aesthetic)
+   ========================================================================== */
+
+.react-flow__pane {
+  cursor: grab;
+}
+
+.react-flow__pane:active {
+  cursor: grabbing;
+}
+
+.react-flow__node {
+  border-radius: var(--radius);
+}
+
+.react-flow__handle {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--edge-color);
+}
+
+.react-flow__controls {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background-color: var(--bg-surface);
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.react-flow__controls-button {
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  border-bottom: 1px solid var(--border-subtle);
+  fill: currentColor;
+}
+
+.react-flow__controls-button:hover {
+  background-color: var(--bg-surface-elevated);
+  color: var(--flow-accent);
+}
+
+.react-flow__controls-button:last-child {
+  border-bottom: none;
+}
+
+.react-flow__attribution {
+  display: none;
+}
+
+/* ==========================================================================
+   Reduced Motion Preference
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .edge-flow-dash {
+    animation: none;
+  }
+
+  .node-card-minimal,
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
