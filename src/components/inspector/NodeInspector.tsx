@@ -59,13 +59,13 @@ export function NodeInspector({
         />
       ) : null}
 
-      {/* Mobile/Tablet Floating Trigger Bar when Bottom Sheet is Closed */}
+      {/* Mobile/Tablet Docked Trigger Bar when Bottom Sheet is Closed */}
       {!mobileOpen ? (
-        <div className="fixed inset-x-3 bottom-3 z-30 lg:hidden">
+        <div className="shrink-0 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 lg:hidden">
           <button
             type="button"
             onClick={() => onMobileOpenChange(true)}
-            className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-[var(--radius)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-left text-xs font-medium text-[var(--ink-primary)] transition-colors duration-150 hover:border-[var(--flow-accent)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--flow-accent)]"
+            className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-[var(--radius)] border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-3 py-2 text-left text-xs font-medium text-[var(--ink-primary)] transition-colors duration-150 hover:border-[var(--flow-accent)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--flow-accent)]"
           >
             <span className="truncate font-semibold">
               {node !== null ? `Xem chi tiết: ${node.label}` : 'Xem chi tiết thành phần'}

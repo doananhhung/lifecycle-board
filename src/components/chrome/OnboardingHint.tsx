@@ -14,9 +14,9 @@ export function OnboardingHint({ visible, onDismiss }: OnboardingHintProps) {
     <aside
       role="region"
       aria-label="Gợi ý thao tác nhanh"
-      className="w-full shrink-0 border-b border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-3 py-3 text-[var(--ink-primary)] sm:px-4"
+      className="w-full shrink-0 max-h-[30vh] overflow-y-auto border-b border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-3 py-2 text-[var(--ink-primary)] sm:px-4 md:max-h-none md:overflow-visible md:py-3"
     >
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-2 md:gap-3">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <span className="h-2 w-2 shrink-0 rounded-[var(--radius-sm)] bg-[var(--flow-accent)]" aria-hidden="true" />

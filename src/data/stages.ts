@@ -343,6 +343,8 @@ export const LIFECYCLE_STAGES: readonly LifecycleStage[] = [
         target: 'postgres',
         label: 'SQL Query',
         status: 'base',
+        sourceHandle: 'bottom',
+        targetHandle: 'left',
       },
       {
         id: 'e4-redis-queue',
@@ -350,6 +352,8 @@ export const LIFECYCLE_STAGES: readonly LifecycleStage[] = [
         target: 'queue',
         label: 'Broker Store',
         status: 'upgraded',
+        sourceHandle: 'bottom',
+        targetHandle: 'top',
       },
       {
         id: 'e4-queue-worker',
@@ -364,6 +368,8 @@ export const LIFECYCLE_STAGES: readonly LifecycleStage[] = [
         target: 'postgres',
         label: 'Save Result',
         status: 'new',
+        sourceHandle: 'bottom',
+        targetHandle: 'top',
       },
     ],
     flows: [
@@ -512,6 +518,8 @@ export const LIFECYCLE_STAGES: readonly LifecycleStage[] = [
         target: 'backend',
         label: 'docker pull & run',
         status: 'new',
+        sourceHandle: 'bottom',
+        targetHandle: 'top',
       },
       {
         id: 'e5-client-frontend',
@@ -547,6 +555,8 @@ export const LIFECYCLE_STAGES: readonly LifecycleStage[] = [
         target: 'postgres',
         label: 'postgres://db:5432',
         status: 'base',
+        sourceHandle: 'bottom',
+        targetHandle: 'left',
       },
       {
         id: 'e5-queue-worker',
@@ -561,6 +571,8 @@ export const LIFECYCLE_STAGES: readonly LifecycleStage[] = [
         target: 'postgres',
         label: 'Persist',
         status: 'base',
+        sourceHandle: 'bottom',
+        targetHandle: 'top',
       },
     ],
     flows: [
@@ -727,6 +739,8 @@ export const LIFECYCLE_STAGES: readonly LifecycleStage[] = [
         target: 'frontend',
         label: 'Route /',
         status: 'new',
+        sourceHandle: 'top',
+        targetHandle: 'left',
       },
       {
         id: 'e6-nginx-backend',
@@ -741,6 +755,8 @@ export const LIFECYCLE_STAGES: readonly LifecycleStage[] = [
         target: 'backend-2',
         label: 'LB /api (#2)',
         status: 'new',
+        sourceHandle: 'bottom',
+        targetHandle: 'left',
       },
       {
         id: 'e6-backend-redis',
@@ -790,6 +806,8 @@ export const LIFECYCLE_STAGES: readonly LifecycleStage[] = [
         target: 'postgres',
         label: 'Persist',
         status: 'base',
+        sourceHandle: 'bottom',
+        targetHandle: 'top',
       },
     ],
     flows: [
@@ -979,6 +997,8 @@ export const LIFECYCLE_STAGES: readonly LifecycleStage[] = [
         target: 'nginx',
         label: 'Healthcheck & Reload',
         status: 'new',
+        sourceHandle: 'bottom',
+        targetHandle: 'top',
       },
       {
         id: 'e7-client-dns',
@@ -1014,6 +1034,8 @@ export const LIFECYCLE_STAGES: readonly LifecycleStage[] = [
         target: 'backend-2',
         label: 'LB #2',
         status: 'base',
+        sourceHandle: 'bottom',
+        targetHandle: 'left',
       },
       {
         id: 'e7-backend-redis',
@@ -1063,6 +1085,8 @@ export const LIFECYCLE_STAGES: readonly LifecycleStage[] = [
         target: 'postgres',
         label: 'Persist',
         status: 'base',
+        sourceHandle: 'bottom',
+        targetHandle: 'top',
       },
     ],
     flows: [
@@ -1283,6 +1307,8 @@ export const LIFECYCLE_STAGES: readonly LifecycleStage[] = [
         target: 'cdn-s3',
         label: 'Static Assets',
         status: 'new',
+        sourceHandle: 'bottom',
+        targetHandle: 'top',
       },
       {
         id: 'e8-dns-nginx',
@@ -1311,6 +1337,8 @@ export const LIFECYCLE_STAGES: readonly LifecycleStage[] = [
         target: 'backend-2',
         label: 'LB #2',
         status: 'base',
+        sourceHandle: 'bottom',
+        targetHandle: 'left',
       },
       {
         id: 'e8-backend-redis',
@@ -1360,6 +1388,8 @@ export const LIFECYCLE_STAGES: readonly LifecycleStage[] = [
         target: 'postgres',
         label: 'Persist',
         status: 'base',
+        sourceHandle: 'bottom',
+        targetHandle: 'top',
       },
       {
         id: 'e8-backend-monitoring',
@@ -1367,6 +1397,8 @@ export const LIFECYCLE_STAGES: readonly LifecycleStage[] = [
         target: 'monitoring',
         label: '/metrics Scrape',
         status: 'new',
+        sourceHandle: 'bottom',
+        targetHandle: 'top',
       },
       {
         id: 'e8-backend-logging',
@@ -1374,6 +1406,8 @@ export const LIFECYCLE_STAGES: readonly LifecycleStage[] = [
         target: 'logging',
         label: 'JSON Logs',
         status: 'new',
+        sourceHandle: 'bottom',
+        targetHandle: 'top',
       },
       {
         id: 'e8-nginx-logging',
@@ -1381,6 +1415,8 @@ export const LIFECYCLE_STAGES: readonly LifecycleStage[] = [
         target: 'logging',
         label: 'Access Logs',
         status: 'new',
+        sourceHandle: 'bottom',
+        targetHandle: 'left',
       },
       {
         id: 'e8-postgres-backup',
@@ -1388,6 +1424,8 @@ export const LIFECYCLE_STAGES: readonly LifecycleStage[] = [
         target: 'backup',
         label: 'pg_dump Cron',
         status: 'new',
+        sourceHandle: 'bottom',
+        targetHandle: 'top',
       },
       {
         id: 'e8-backup-cdn',
@@ -1395,6 +1433,8 @@ export const LIFECYCLE_STAGES: readonly LifecycleStage[] = [
         target: 'cdn-s3',
         label: 'Archive -> S3',
         status: 'new',
+        sourceHandle: 'bottom',
+        targetHandle: 'bottom',
       },
       {
         id: 'e8-backup-monitoring',
@@ -1402,6 +1442,8 @@ export const LIFECYCLE_STAGES: readonly LifecycleStage[] = [
         target: 'monitoring',
         label: 'Backup Alert',
         status: 'new',
+        sourceHandle: 'top',
+        targetHandle: 'top',
       },
     ],
     flows: [

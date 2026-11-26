@@ -54,7 +54,7 @@ export function TopBar({
         </div>
 
         {/* Control Cluster */}
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
           {/* Segmented Tech Stack Selector */}
           <div
             role="group"
@@ -71,7 +71,7 @@ export function TopBar({
                   title={preset.description}
                   onClick={() => onSelectStack(preset.id)}
                   className={[
-                    'cursor-pointer rounded-[var(--radius-sm)] px-2.5 py-1 font-mono text-xs font-medium transition-colors duration-150',
+                    'cursor-pointer rounded-[var(--radius-sm)] px-2 py-1 font-mono text-[11px] font-medium transition-colors duration-150 sm:px-2.5 sm:text-xs',
                     'focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--flow-accent)]',
                     isSelected
                       ? 'border border-[var(--flow-accent)] bg-[var(--flow-accent-tint)] text-[var(--ink-primary)]'
@@ -90,14 +90,14 @@ export function TopBar({
             aria-pressed={diffOnly}
             onClick={onToggleDiffOnly}
             className={[
-              'inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--radius)] border px-2.5 py-1.5 text-xs font-medium transition-colors duration-150',
+              'inline-flex cursor-pointer items-center gap-1 rounded-[var(--radius)] border px-2 py-1.5 text-[11px] font-medium transition-colors duration-150 sm:gap-1.5 sm:px-2.5 sm:text-xs',
               'focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--flow-accent)]',
               diffOnly
                 ? 'border-[var(--diff-new-border)] bg-[var(--diff-new-bg)] text-[var(--diff-new-ink)]'
                 : 'border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] text-[var(--ink-muted)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]',
             ].join(' ')}
           >
-            <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <Sparkles className="hidden h-3.5 w-3.5 shrink-0 sm:inline-block" aria-hidden="true" />
             <span className="whitespace-nowrap">Chỉ nổi bật MỚI</span>
           </button>
 
@@ -107,7 +107,7 @@ export function TopBar({
             onClick={onToggleTheme}
             aria-label={`Chuyển giao diện sang ${targetThemeLabel} (đang dùng ${currentThemeLabel})`}
             title={`Đang dùng ${currentThemeLabel} — Chuyển sang ${targetThemeLabel}`}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--radius)] border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-2.5 py-1.5 font-mono text-xs font-medium text-[var(--ink-primary)] transition-colors duration-150 hover:border-[var(--border-strong)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--flow-accent)]"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--radius)] border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-2 py-1.5 font-mono text-xs font-medium text-[var(--ink-primary)] transition-colors duration-150 hover:border-[var(--border-strong)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--flow-accent)] sm:px-2.5"
           >
             {isDark ? (
               <Moon className="h-3.5 w-3.5 shrink-0 text-[var(--flow-accent)]" aria-hidden="true" />
@@ -123,7 +123,7 @@ export function TopBar({
             onClick={onShowOnboarding}
             aria-label="Mở gợi ý thao tác nhanh (?)"
             title="Gợi ý thao tác nhanh"
-            className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius)] border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] font-mono text-xs font-semibold text-[var(--ink-muted)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--flow-accent)]"
+            className="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius)] border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] font-mono text-xs font-semibold text-[var(--ink-muted)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--flow-accent)] sm:h-8 sm:w-8"
           >
             ?
           </button>

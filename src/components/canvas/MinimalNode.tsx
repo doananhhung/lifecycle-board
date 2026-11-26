@@ -47,7 +47,7 @@ function MinimalNodeComponent({ id, data, selected }: NodeProps<MinimalFlowNode>
       data-dimmed={isDimmed ? 'true' : 'false'}
       data-flow-active={data.isFlowActive ? 'true' : 'false'}
       className={[
-        'node-card-minimal relative flex flex-col justify-center px-2.5 py-2 cursor-pointer select-none',
+        'node-card-minimal relative flex flex-col justify-center px-2 py-1.5 cursor-pointer select-none',
         isSelected ? 'is-selected' : '',
         isDimmed ? 'is-dimmed' : '',
       ]
@@ -111,9 +111,9 @@ function MinimalNodeComponent({ id, data, selected }: NodeProps<MinimalFlowNode>
         style={HIDDEN_HANDLE_STYLE}
       />
 
-      <div className="flex items-center justify-between gap-1.5 min-w-0">
+      <div className="flex items-center justify-between gap-1 min-w-0">
         <span
-          className="text-[12px] font-semibold leading-tight tracking-[-0.01em] truncate"
+          className="text-[11.5px] font-semibold leading-tight tracking-[-0.015em] truncate"
           style={{ color: 'var(--ink-primary)' }}
           title={data.label}
         >
@@ -123,7 +123,7 @@ function MinimalNodeComponent({ id, data, selected }: NodeProps<MinimalFlowNode>
         {data.status === 'new' && (
           <span
             data-testid={`node-badge-${id}`}
-            className="diff-badge diff-badge--new shrink-0 !px-1.5 !py-[1px] !text-[10px] leading-tight"
+            className="diff-badge diff-badge--new shrink-0 !px-1 !py-[1px] !text-[9.5px] leading-tight"
           >
             + MỚI
           </span>
@@ -132,7 +132,7 @@ function MinimalNodeComponent({ id, data, selected }: NodeProps<MinimalFlowNode>
         {data.status === 'upgraded' && (
           <span
             data-testid={`node-badge-${id}`}
-            className="diff-badge diff-badge--upgraded shrink-0 !px-1.5 !py-[1px] !text-[10px] leading-tight"
+            className="diff-badge diff-badge--upgraded shrink-0 !px-1 !py-[1px] !text-[9.5px] leading-tight"
           >
             ↑ UP
           </span>

@@ -159,6 +159,7 @@ function FlowEdgeComponent({
             style={{
               position: 'absolute',
               transform: `translate(-50%, -50%) translate(${labelX}px, ${labelY}px)`,
+              zIndex: isActiveFlowEdge ? 30 : status === 'new' ? 15 : 5,
               pointerEvents: 'none',
               opacity,
               backgroundColor: isActiveFlowEdge ? 'var(--flow-accent)' : 'var(--bg-surface)',
@@ -168,10 +169,10 @@ function FlowEdgeComponent({
               borderColor: isActiveFlowEdge ? 'var(--flow-accent)' : 'var(--border-subtle)',
               borderRadius: 'var(--radius-sm)',
               fontFamily: 'var(--font-mono)',
-              fontSize: '10px',
+              fontSize: '9.5px',
               fontWeight: isActiveFlowEdge ? 600 : 500,
-              lineHeight: '1.3',
-              padding: '1px 5px',
+              lineHeight: '1.25',
+              padding: '1px 4px',
               whiteSpace: 'nowrap',
               transition: 'opacity 140ms ease, background-color 140ms ease, border-color 140ms ease',
             }}

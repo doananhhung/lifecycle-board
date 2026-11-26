@@ -562,9 +562,10 @@ function ArchitectureCanvasInner({
       data-testid="architecture-canvas"
       data-theme={theme}
       data-stage={stage.stage}
-      className="canvas-grid-bg relative w-full h-full min-h-[380px] overflow-hidden"
+      className="canvas-grid-bg relative w-full h-full min-h-0 overflow-hidden"
     >
-      <ReactFlow<CanvasNode, ArchitectureFlowEdge>
+      <div className="w-full h-full pb-[88px]">
+        <ReactFlow<CanvasNode, ArchitectureFlowEdge>
         nodes={nodes}
         edges={edges}
         nodeTypes={NODE_TYPES}
@@ -573,7 +574,7 @@ function ArchitectureCanvasInner({
         onNodeClick={handleNodeClick}
         fitView
         fitViewOptions={FIT_VIEW_OPTIONS}
-        minZoom={0.35}
+        minZoom={0.2}
         maxZoom={1.75}
         nodesDraggable
         nodesConnectable={false}
@@ -643,6 +644,7 @@ function ArchitectureCanvasInner({
           </div>
         </Panel>
       </ReactFlow>
+      </div>
 
       <FlowControlsBar
         flows={stage.flows}

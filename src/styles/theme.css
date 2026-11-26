@@ -264,6 +264,15 @@
    React Flow Scoped Theme Overrides (crisp flat technical aesthetic)
    ========================================================================== */
 
+.react-flow {
+  --xy-background-color: transparent;
+  background-color: transparent;
+}
+
+.react-flow__edgelabel-renderer {
+  z-index: 2000;
+}
+
 .react-flow__pane {
   cursor: grab;
 }
